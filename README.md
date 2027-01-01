@@ -34,4 +34,4 @@ Omit the cache command if the dependencies are built. The script runs exact fini
 
 ## Attribution
 
-The proposed distribution terms are [Apache-2.0](LICENSES/Apache-2.0.txt) for code and [CC BY 4.0](LICENSES/CC-BY-4.0.txt) for the paper and documentation. See [LICENSE](LICENSE), [NOTICE](NOTICE) and [CITATION.cff](CITATION.cff).
+The distribution terms are [Apache-2.0](LICENSES/Apache-2.0.txt) for code and [CC BY 4.0](LICENSES/CC-BY-4.0.txt) for the paper and documentation. See [LICENSE](LICENSE), [NOTICE](NOTICE) and [CITATION.cff](CITATION.cff).
