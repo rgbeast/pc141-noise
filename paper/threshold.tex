@@ -1,0 +1,24 @@
+\subsection{A conditional spectral implication}
+We spell out what would allow the last estimate to be used for a physical spectral measure. This implication makes no assumption of a uniform supremum bound as detector accuracy increases.
+
+\begin{corollary}\label{threshold}
+Suppose \eqref{weak} holds as $d\to\infty$ with a common $\lambda>0$. Let $D(s)=\int_{[0,\infty)}e^{-2sE}\,d\nu(E)$ for a finite positive measure $\nu$. Assume there are nonnegative readings $D_{k,d}(s)$ at integer separations $s\ge0$, defined for every fixed finite range of $s$ eventually in $d$, with the following properties.
+\begin{enumerate}
+\item For each fixed $k,s>0$, $D_{k,d}(s)$ is a pairing as in Corollary~\ref{test} at distance at least $2sd$, with both suprema at most $M_k<\infty$. The first test is gauge invariant and odd under inversion about a lattice point, possibly translated. Here the full periodic law is translation invariant.
+\item For $0<i<s$, $D_{k,d}(i)\le D_{k,d}(0)^{1-i/s}D_{k,d}(s)^{i/s}$.
+\item For every fixed $k,s$ including zero,
+$\limsup_d|\sqrt{D_{k,d}(s)}-\sqrt{D(s)}|\le a_k$, with $a_k\to0$.
+\end{enumerate}
+Then $\nu([0,2\sqrt\lambda))=0$.
+\end{corollary}
+\begin{proof}
+For $0<\lambda'<\lambda$ we have $\limsup_d D_{k,d}(s)\le2M_k^2 e^{-4s\sqrt{\lambda'}}$, since translation commutes with $K$. Interpolation gives
+\[
+ \sqrt{D(i)}\le a_k+
+ (\sqrt{D(0)}+a_k)^{1-i/s}(\sqrt2 M_k)^{i/s}
+ e^{-2i\sqrt{\lambda'}} .
+\]
+Increase $M_k$ to at least one. Send $s$ to infinity before $k$ and then increase $\lambda'$ to $\lambda$. The resulting $D(i)\le D(0)e^{-4i\sqrt\lambda}$ excludes mass on every $[0,b]$ with $b<2\sqrt\lambda$ by taking $i\to\infty$.
+\end{proof}
+
+For a reflected two-time difference the spectral multiplier can be $e^{-2E}(1-e^{-2E})^2$, obtained by squaring $e^{-E}-e^{-3E}$. It sees every strictly positive energy but removes any atom at zero. To deduce the requested threshold one must also control the zero-energy part of the centered trace and justify the readings for the specified phase and test family. The corollary separates these requirements from \eqref{weak}.

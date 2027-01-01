@@ -1,0 +1,12 @@
+pc141-noise
+Copyright 2026–2027 Grigory I. Rubtsov
+
+verification/Replay.lean adapts the Apache-2.0 kernel replay programs
+from TensorWightman and TensorOS by Grigory I. Rubtsov (2026).
+The module list and dependency checks are specific to WilsonNoise.
+
+https://github.com/rgbeast/TensorWightman/tree/29dc10e95a256338594ace80c7468d945cf5fea1
+https://github.com/rgbeast/TensorOS/blob/9deb01715bc4796bc625d5c5cabecd0236df51f2/verification/Replay.lean
+
+See LICENSE for the scope of each license. Dependencies and cited
+works retain their respective licenses.

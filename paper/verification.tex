@@ -1,0 +1,41 @@
+\section{From an auxiliary spectral test to correlations}
+
+For an application to the stress-trace question in PC-141 \cite{map}, one needs control on a physical length scale. Here is a finite estimate that isolates the missing input. The use of a Chebyshev polynomial to convert a gap into a square-root rate has a precedent in the frustration-free setting \cite{gh}.
+
+\begin{corollary}\label{test}
+If $f,g$ have supports at distance at least $l\ge1$ and $0<\eta<1$, then
+\[
+ |\langle g,f\rangle_p|
+ \le\|g\|_p\left(2e^{-2l\sqrt\eta}\|f\|_p+
+ \|\mathbf1_{[0,\eta)}(I-K)f\|_p\right).
+\]
+\end{corollary}
+\begin{proof}
+For the Chebyshev polynomial of the first kind use
+\[
+ q(x)=\frac{T_l(2x/(1-\eta)-1)}{T_l((1+\eta)/(1-\eta))}.
+\]
+It has $q(1)=1$. Thus \eqref{prop} gives exactly $\langle g,f\rangle_p=\langle g,q(K)f\rangle_p$. The numerator has modulus at most one on $[0,1-\eta]$ and increases on $[1-\eta,1]$. The denominator is $\cosh(2l\operatorname{artanh}\sqrt\eta)$. Split the spectrum of the positive contraction at $1-\eta$.
+\end{proof}
+
+For example, let $d$ be the number of mesh intervals per physical unit. On a sequence of tori suppose for some $\lambda>0$ that
+\begin{equation}\label{weak}
+ \lambda\|u\|_p^2\le d^2\langle u,(I-K)u\rangle_p+\delta_d\|u\|_\infty^2,
+ \qquad \delta_d\to0
+\end{equation}
+for bounded gauge-invariant functions odd under point inversion, with link reversal included. This subspace is preserved by the transition since the noise law is symmetric and central. For uniformly bounded $f$ in the subspace let $A=d^2(I-K)$. The semigroup $e^{-sA}$ is Markov by the Poisson series. Differentiating the squared norm and applying \eqref{weak} along this trajectory gives
+\[
+ \|e^{-sA}f\|_p^2\le e^{-2\lambda s}\|f\|_p^2+\delta_d\|f\|_\infty^2/\lambda
+\]
+for $\delta_d\ge0$. For $0<\lambda'<\lambda$, multiply by $e^{2\lambda's}$ to bound the squared spectral weight below $\lambda'$. Send $d$ to infinity first, then $s$ to infinity. This weight vanishes. With $\eta=\lambda'/d^2$ the corollary then gives exponential decay in the distance $l/d$ for bounded separated tests, with no prefactor depending on the support sizes.
+
+A sufficient stronger input would be a lower form bound $\mathcal L\ge g\beta/d^2$ on that subspace for some fixed $g>0$. Indeed the subspace reduces $\mathcal L$ by symmetry. For fixed $\epsilon$, minimal $N$, and $\beta,d\to\infty$, \eqref{form} gives \eqref{weak} with $\delta_d=0$ eventually for any $\lambda<g/(24+1/\epsilon)$. Neither input has been established here for the selected Wilson family. The operator $K$ acts on the full Euclidean field and is an auxiliary Markov transition. The physical transfer acts on a spatial slice. The present result leaves the spectral threshold for the centered stress trace in YM-E2 open.
+
+\input{paper/threshold}
+\section{Formal verification}
+The Lean 4.35.0 modules \texttt{JetBounds} and \texttt{WilsonDensity} implement Section 3, including commutation, the ordered derivative rules, face incidence, strict positivity and \eqref{ratio} on a periodic hypercube. The third module \texttt{WilsonNoise} treats measures. Given a probability reference on unit fields with measurable integrable smooth evaluations and Markov kernels satisfying the weak single-link inverse identity, \texttt{Periodic.sampling} proves normalization of the precursor by the original mass and exact recovery by kernel composition. Two scalar lemmas check the conversion of the moment bound into \eqref{ceiling} and the chord inequalities.
+
+The construction of Haar and heat kernels satisfying those inputs, the identification with independent gamma times, the conditional moment test, the connected-component proof, the auxiliary dynamics and the spectral implications are analytic arguments on paper. The proof guide lists the formal interfaces and reproduction commands.
+
+\paragraph{Acknowledgment.}
+OpenAI Codex assisted with research, mathematics, formalization, verification and writing.

@@ -1,0 +1,75 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr}
+\usepackage[margin=27mm,headheight=15pt]{geometry}
+\definecolor{ink}{HTML}{14364D}
+\definecolor{sea}{HTML}{006A69}
+\usepackage[colorlinks,linkcolor=ink,citecolor=sea,urlcolor=sea,
+pdftitle={Independent noise on every link of the four-dimensional SU(2) Wilson measure},
+pdfauthor={Grigory I. Rubtsov}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Independent noise in the Wilson measure}
+\fancyhead[R]{\small G. I. Rubtsov}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\allowdisplaybreaks[1]
+\raggedbottom
+\setlength\emergencystretch{2em}
+
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\SU}{\mathrm{SU}(2)}
+\newcommand{\E}{\mathbb E}
+\newtheorem{lemma}[theorem]{Lemma}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{sea}\sffamily\small REVIEW DRAFT \hfill MATHEMATICAL PHYSICS \quad / \quad 1 JANUARY 2027}
+\par\noindent{\color{sea}\rule{\linewidth}{.6pt}}
+\begin{center}
+{\LARGE\bfseries\color{ink} Independent noise on every link of the\\[4pt] four-dimensional SU(2) Wilson measure\par}
+\vspace{12pt}
+{\large\href{https://orcid.org/0000-0002-6106-2673}{Grigory I. Rubtsov}}\\[3pt]
+{\small Institute for Nuclear Research of the Russian Academy of Sciences}
+\end{center}
+\begin{abstract}
+We show that the four-dimensional $\mathrm{SU}(2)$ Wilson law admits a common independent noise component on all links at once. The noise is Brownian motion at an independent gamma time on each link. We construct a strictly positive density before smoothing, with a pointwise estimate uniform in the volume and the boundary data. The mean time is of order $1/\beta$ at large Wilson coupling $\beta$. On the full torus at positive coupling a one-link test shows that this order is optimal among gamma times and that a deterministic positive heat time is impossible. The associated reversible transition propagates supports by one lattice step and admits a two-sided comparison with the weighted Laplacian. Lean verifies the differential positivity theorem on the periodic Wilson lattice and the measure reconstruction under a one-link resolvent identity.
+\end{abstract}
+
+\section{The product decomposition}
+
+Can a field with a prescribed interacting law be obtained by adding the same independent noise at every link? Even on a finite lattice, applying an inverse smoothing operator can destroy positivity. For the Wilson measure we exhibit a family of inverses that preserve positivity on this particular density. The smoothing scale is independent of the number of links.
+
+Use a four-dimensional periodic box of side lengths at least four. Choose one representative per unoriented bond. Allow any subset of links to be frozen, and let $E$ be the free links. Identify $\SU$ with the unit quaternions, write $\operatorname{Re}g=\tr g/2$, and give the unit sphere its round metric. Relative to product Haar probability $\mu$ on the free variables let
+\[
+ p(x)=Z^{-1}e^{H(x)},\qquad H(x)=\beta\sum_q\operatorname{Re}U_q(x),\qquad\beta\ge0.
+\]
+Here $U_q$ is the ordered plaquette product with reverse links inverted. Each square occurs once. Write $\Delta_e$ for the nonpositive round Laplacian in link $e$. Fix
+\begin{equation}\label{scale}
+ N\ge\max(4,\lceil\beta/2\rceil),\qquad B=2N,\qquad
+ 0<\epsilon\le1/800,\qquad t=\epsilon/B^2,
+\end{equation}
+where $N$ is an integer. Put $A_e=1-t\Delta_e$ and $R_e=A_e^{-1}$.
+
+\begin{theorem}\label{main}
+For any integers $0\le n_e\le N$ the functions $p_{\mathbf n}=\prod_e A_e^{n_e}p$ are strictly positive probability densities. If $n_e<N$ then everywhere
+\begin{equation}\label{ratio}
+ \left|\frac{p_{\mathbf n+\mathbf 1_e}}{p_{\mathbf n}}-1\right|
+       \le300\epsilon\le3/8 .
+\end{equation}
+Let $Z_*$ have density $p_*=p_{(N,\ldots,N)}$. Given $Z_*$, independently at each link run the heat process with generator $\Delta_e$ from $(Z_*)_e$ for a gamma time of shape $N$ and scale $t$, also independent across links. The output $X$ has density $p$ exactly.
+\end{theorem}
+
+The bound controls a single extra factor uniformly, without asserting a volume-independent lower bound on $p_*/p$. The construction respects gauge transformations preserving the boundary data by bi-invariance. For the minimal choice of $N$, the mean heat time $Nt=\epsilon/(2B)$ is asymptotic to $\epsilon/(2\beta)$. Section~\ref{optimal} bounds the possible scale from above.
+
+\paragraph{Earlier constructions.}
+Vairinhos and de Forcrand \cite{vf} already reduce the Wilson action to one-link integrals by Gaussian auxiliary fields. Their conditional one-link densities depend on local sources in both orientation and concentration. Here every conditional kernel is a translate of a single fixed central distribution, with the auxiliary field itself taking values in $\SU^E$. No algorithm for drawing $Z_*$ at low computational cost is presumed.
+
+The operator obtained by sampling the auxiliary field conditionally and then resampling the visible field is a standard data augmentation operator \cite{kh}. Compare the Gaussian proximal sampler \cite{prox}, in which the target field enters before the independent smoothing. For gauge dynamics see the strong-coupling analysis of Shen, Zhu and Zhu \cite{shen}, the single-link heatbaths in \cite{cuts} and alternating conditional layer updates in \cite{schedule}. Zhang \cite{zhang} gives quantitative functional inequalities on even tori in a bounded coupling range. The point here is to establish a positive product inverse at every coupling and to exploit its differential locality. We do not infer any uniform mixing rate from reversibility.
+
+\input{paper/positive}
+\input{paper/scale}
+\input{paper/transition}
+\input{paper/verification}
+\input{paper/references}
+\end{document}

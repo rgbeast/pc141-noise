@@ -1,0 +1,32 @@
+\section{How much noise is possible?}\label{optimal}
+For this section take the full unfrozen torus and $\beta>0$. Suppose a random field $Z_*$ of arbitrary law is multiplied on each link by an independent copy of the same central group variable $W$, independent of $Z_*$. Assume that the output has the Wilson law and that $m=\E\operatorname{Re}W\ge0$. This includes all mixtures of heat kernels started at the identity.
+
+\begin{theorem}\label{cap}
+Every such representation satisfies
+\[
+ \E|1-W|^2=2(1-m)\le\frac{1}{2\beta}.
+\]
+For gamma heat noise with integer shape $N\ge1$ and scale $t>0$ it follows that
+\begin{equation}\label{ceiling}
+  Nt\le\frac{1}{3(4\beta-1)}\qquad(\beta>1/4).
+\end{equation}
+No mixture of heat kernels whose time is bounded below by a strictly positive constant can give the representation.
+\end{theorem}
+
+\begin{proof}
+Fix a link and condition on all other output links. Its noise is still independent of the precursor and of these observations. By centrality $\E W=m$ as a quaternion, so the norm of the conditional mean of the output link is at most $m$. More generally the representation of dimension $j$ has conditional matrix mean of operator norm at most the absolute value of the scalar Fourier multiplier of the noise. These bounds hold almost surely. The Wilson conditional expectations are continuous functions of the other links, whose joint law has full support. Hence the bounds hold at the configuration with every other link equal to one.
+
+At this exterior the link density is proportional to $e^{s\operatorname{Re}g}$ with $s=6\beta$. For $v=1-\operatorname{Re}g$ the radial density is proportional to
+\[
+ v^{1/2}e^{-sv}(2-v)^{1/2}\mathbf1_{[0,2]}(v).
+\]
+It is a gamma law of shape $3/2$ and rate $s$ tilted by a decreasing function. Its mean is at most $3/(2s)$, since the covariance of the identity with a decreasing function is nonpositive by taking two independent copies. Thus $m\ge1-1/(4\beta)$. This proves the chord bound. For gamma heat noise $m=(1+3t)^{-N}$ since each coordinate has Laplace eigenvalue $-3$. Use $(1+3t)^N\ge1+3Nt$ to obtain \eqref{ceiling}.
+
+For the last assertion the multiplier in dimension $j$ at the aligned exterior equals $I_j(s)/I_1(s)$ for the modified Bessel functions. Indeed the Haar angle density is proportional to $\sin^2\theta$ and the character is $\sin(j\theta)/\sin\theta$. Integrate the character divided by $j$ against the tilted density and use $I_{j-1}-I_{j+1}=2jI_j/s$, by integration by parts. Expanding $e^{s(z+z^{-1})/2}$ shows $I_j(s)\ge(s/2)^j/j!$. For heat time at least $\tau>0$ the noise multiplier is at most $e^{-\tau(j^2-1)}$, since the degree $j-1$ spherical harmonics have eigenvalue $-(j^2-1)$. This contradicts the conditional matrix bound for large $j$, even using $j!\le j^j$.
+\end{proof}
+
+For the constructed noise the explicit bounds
+\[
+ \frac{6Nt}{1+3Nt}\le 2[1-(1+3t)^{-N}]\le 6Nt
+\]
+follow by Bernoulli's inequality and telescoping. With $\epsilon=1/800$ and minimal $N$, $Nt\sim1/(1600\beta)$. Thus the mean squared chord has optimal order $\beta^{-1}$ among the independent central noises above, and the mean time has optimal order among integer-shape gamma laws. The constants are not sharp. A chord bound alone does not control the mean of an arbitrary random time.

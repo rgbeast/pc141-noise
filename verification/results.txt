@@ -1,0 +1,25 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+beta 0 incident faces 6 factors 4 checked
+beta 0 incident faces 1 factors 16 checked
+beta 1 incident faces 6 factors 4 checked
+beta 1 incident faces 1 factors 16 checked
+beta 8 incident faces 6 factors 4 checked
+beta 8 incident faces 1 factors 16 checked
+beta 9 incident faces 6 factors 5 checked
+beta 9 incident faces 1 factors 20 checked
+beta 16 incident faces 6 factors 8 checked
+beta 16 incident faces 1 factors 32 checked
+beta 32 incident faces 6 factors 16 checked
+beta 32 incident faces 1 factors 64 checked
+Build completed successfully (2791 jobs).
+Modules 3, declarations 552, theorem declarations 348
+Excluded 0 compiler-generated _unsafe_rec helpers. No axioms, unsafe or partial declarations in the replay set.
+Axioms in the full dependency closure [propext, Classical.choice, Quot.sound]
+Checked 6 dependencies of TraceOverlap.Resolve.Model.ratio
+Checked 10 dependencies of TraceOverlap.WilsonJets.Periodic.uniform
+Checked 5 dependencies of TraceOverlap.WilsonJets.Periodic.one_more
+Checked 2 dependencies of TraceOverlap.WilsonJets.Periodic.bare_formula
+Checked 6 dependencies of TraceOverlap.WilsonJets.Periodic.sampling
+Checked 0 dependencies of TraceOverlap.WilsonJets.noise_cap
+Checked 0 dependencies of TraceOverlap.WilsonJets.chord_bounds
+Kernel replay passed

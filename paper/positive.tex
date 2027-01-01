@@ -1,0 +1,74 @@
+\section{Positivity by connected components}
+We give two proofs. The first counts differentiated factors. The second propagates derivative bounds and is implemented in Lean.
+
+\subsection{A finite expansion}
+Give all $n_e$ copies at link $e$ distinct labels called positions. Let $I$ be the set of positions. Fix an order on $I$ and use its restriction on every subset. Expand the product of $A_e$'s. Each active position contributes $-t$ and two derivative slots along the same invariant unit axis, summed over the three axes. For ordered derivatives $D_1,\ldots,D_l$ the product rule gives
+\[
+ e^{-H}D_1\cdots D_l e^H=\sum_{\pi}\prod_{C\in\pi}D_C H ,
+\]
+where $\pi$ runs over set partitions of the slots and each block retains its induced order. This follows by adjoining the first derivative to a shorter list. It either creates a singleton or enters exactly one block. No commutation of distinct axes is needed.
+
+Expand each block over faces. The face must contain all underlying links in the block. Each differentiated face costs at most $\beta$ in absolute value, since each differentiation inserts a signed unit quaternion into the ordered product. This remains true when the derivative strikes an inverse or a previously differentiated link.
+
+Connect positions whenever their slots share a block. Write $w(C)$ for the total signed weight of connected terms using exactly the nonempty set $C$ of positions. At a fixed field, different components factor even when they use the same face or different copies at the same link. Conversely a family of components gives a unique term once the terms inside the components are specified. Thus for the corresponding multiplicities,
+\[
+ G(I)=p_{\mathbf n}/p=\sum_{\mathcal D}\prod_{C\in\mathcal D}w(C),
+\]
+where $\mathcal D$ ranges over unordered families of disjoint nonempty subsets of $I$, including the empty family.
+
+\begin{lemma}\label{root}
+For each $i\in I$, $\sum_{C\ni i}2^{|C|}|w(C)|\le600\epsilon$.
+\end{lemma}
+\begin{proof}
+After taking absolute values assign $a=6tB^2=6\epsilon$ to each active position, including the three choices of axis and the factor two. Assign $B^{1-l}$ to each block of $l$ slots for each allowed face. There are two slots per position, so the powers of $B$ leave one factor $B\ge\beta$ per block.
+
+Discover the root $i$, pay $a$ and open its two slots. At each stage choose the first open slot in a fixed order. Choose a face through its link, then a subset of the other available slots on this face to complete the block. Close the block, discovering and paying for every new position reached and opening any remaining slot of that position. Stop when no slot is open. This enumerates all connected terms at the root, including terms with cycles.
+
+With $l$ slots open, the sum of completion weights is at most $M^l$, where $M=10$. Induct on the number of available slots including undiscovered ones. With no open slot the empty completion costs one. In the induction step compare the next bound to $M^{l-1}$. Including another already open slot costs $h=1/(BM)$ from enlarging the block and removing that slot. An undiscovered position contributes at most
+\[
+ 1+2aM/B+a/B^2\le(1+h)^2,
+\]
+according as zero, one or two slots join the block, since $aM^2\le1$. A face contains at most $8N$ slots. Including the at most six choices of face, the multiplier is at most
+$6(1+h)^{8N}\le6e^{2/5}<10$. This closes the induction. The initial cost is $aM^2=600\epsilon$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Start from $G(\varnothing)=1$. Separating the component containing $i$ gives
+\[
+ \frac{G(I)}{G(I\setminus\{i\})}-1
+ =\sum_{C\ni i}w(C)\frac{G(I\setminus C)}{G(I\setminus\{i\})}.
+\]
+By induction all smaller sets have positive values and every previous one-position extension has ratio at least $1/2$. Adding back $|C|-1$ positions bounds the last quotient by $2^{|C|-1}$. Lemma~\ref{root} proves \eqref{ratio}, maintaining the induction. Integrating on the compact group kills every Laplacian and hence preserves mass.
+
+On spherical harmonics the inverse is
+\[
+ R_e=\int_0^\infty e^{-u}\exp(ut\Delta_e)\,du .
+\]
+This identity extends by contraction on Haar $L^2$. Each $R_e$ is Markov and self-adjoint. In particular for smooth $f$ and a measurable set $C$,
+\[
+  \int (A_e f)(x)R_e(x,C)\,d\mu(x)
+   =\langle R_e A_e f,\mathbf 1_C\rangle_\mu=\int_C f\,d\mu .
+\]
+This is the one-link input for the formal measure argument. Its $N$th power mixes the heat kernel by the sum of $N$ independent exponentials of mean $t$. Commuting factors on distinct links gives $\prod_e R_e^N p_*=p$, proving the sampling assertion.
+\end{proof}
+
+\section{An independent proof by derivative bounds}
+Take words $w$ in the three invariant derivatives $D_{e,j}$ per link and the inverse factors $A_e$, written in order of application. Charge each derivative one unit and each factor two. A word is legal if its cost on each set of at most four links is at most $4B$. In particular the words of Theorem~\ref{main} are legal. Let $V(w)$ be the value of the result on $p$ at a fixed field, $P(w)$ the result after deleting all derivative letters, and $d(w)$ the number of deleted letters. Put $L=10B$ and $b=1+1/L$. We prove
+\begin{equation}\label{jets}
+ P(w)>0,\qquad P(w)\le2P(A_e w),\qquad |V(w)|\le L^{d(w)}P(w)
+\end{equation}
+at the cost and legality of the longer word in each assertion. The derivatives act along $x_e\mapsto x_e\exp(sb_j)$ for the three imaginary units $b_j$. This orthonormal frame has geodesic integral curves, so the square sum is the round Laplacian. Its invariance under both left and right translations gives commutation with every such derivative.
+
+\paragraph{Moving a marked coefficient.}
+Suppose \eqref{jets} holds through total cost $n$. After a prefix $u$, multiply by a function $f$ supported on at most four links $S$, with every ordered derivative, including order zero, bounded by one at the field. For a legal word $uw$ of cost at most $n$, with $c_S(w)$ the cost of its suffix on $S$, we claim
+\[
+ |V(u\,f\,w)|\le b^{c_S(w)} L^{d(uw)}P(uw).
+\]
+Induct on the suffix length. For the empty suffix use \eqref{jets}. A derivative passes through $f$ or strikes it, costing at most $1+1/L$ on $S$. For a factor use
+\[
+ A_e(fg)=f A_e g-t\sum_j\big[(D_{e,j}^2 f)g+2(D_{e,j} f)(D_{e,j}g)\big].
+\]
+Deleting the factor costs at most two in the pure value by commutation and \eqref{jets}. Replacing it by a derivative costs at most one further power of $L$. Neither replacement increases the load. The multiplier is at most $1+6t(1+2L)\le b^2$ since $6tL^2\le1$. Outside $S$ both rules cost one.
+
+\paragraph{Increasing the total cost.}
+The empty word starts with $p>0$. At cost $n+1$ first treat a word with a derivative. Bring its first derivative through all preceding factors so that it acts directly on $p$. It gives $\beta$ times a sum of at most six marked coefficients times $p$, with separate supports for each face. The mark hypothesis follows from the unit quaternion product rule. The price for this derivative is at most $6\beta b^{4B}\le6Be^{2/5}\le L$. The pure value here is already positive by deletion. Finally compare a pure word with the word obtained by removing one factor. Their difference is a sum of three second derivatives times $-t$ at the same cost. The mixed bound just proved gives relative error at most $3tL^2=300\epsilon$. This proves both positivity and the deletion estimate, and completes the second proof of \eqref{ratio}.

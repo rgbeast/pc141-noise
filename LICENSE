@@ -1,0 +1,46 @@
+pc141-noise
+============
+
+Copyright 2026–2027 Grigory I. Rubtsov
+
+These licenses cover the author's original contributions to pc141-noise
+and the corresponding materials distributed with its releases.
+
+Code (Apache-2.0)
+-----------------
+
+The Lean sources, Python and shell scripts,
+build and toolchain configuration, dependency manifest, Git
+configuration and code examples in the documentation are licensed
+under the Apache License, Version 2.0.
+
+    LICENSES/Apache-2.0.txt
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Preprint and documentation (CC BY 4.0)
+--------------------------------------
+
+The preprint (PDF and LaTeX sources), documentation,
+citation metadata, work log, comparison tables and verification
+reports are licensed under the Creative Commons Attribution 4.0
+International License.
+
+    LICENSES/CC-BY-4.0.txt
+    https://creativecommons.org/licenses/by/4.0/
+
+Suggested attribution
+---------------------
+
+Grigory I. Rubtsov, Independent noise on every link of the four-dimensional
+SU(2) Wilson measure, pc141-noise, 2027.
+https://orcid.org/0000-0002-6106-2673
+
+When citing the software, please identify the version or Git revision.
+
+Third-party material
+--------------------
+
+See NOTICE for the sources and scope of adaptations. Third-party
+materials, including cited works and separately obtained dependencies,
+retain their respective licenses and notices. Both license texts
+are reproduced unmodified.

@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Please cite the preprint and identify the revision used for the proof."
+title: "Independent noise on every link of the four-dimensional SU(2) Wilson measure"
+type: software
+license: Apache-2.0
+authors:
+  - family-names: Rubtsov
+    given-names: Grigory I.
+    affiliation: Institute for Nuclear Research of the Russian Academy of Sciences
+    orcid: "https://orcid.org/0000-0002-6106-2673"
+keywords:
+  - Yang-Mills theory
+  - lattice gauge theory
+  - Wilson measure
+  - Markov kernels
+  - Lean 4
+preferred-citation:
+  type: manuscript
+  license: CC-BY-4.0
+  title: "Independent noise on every link of the four-dimensional SU(2) Wilson measure"
+  year: 2027
+  authors:
+    - family-names: Rubtsov
+      given-names: Grigory I.
+      orcid: "https://orcid.org/0000-0002-6106-2673"

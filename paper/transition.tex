@@ -1,0 +1,84 @@
+\section{A local reversible transition}
+Write $Q f(z)=\E[f(X)\mid Z_*=z]$. This is the product of the smoothing kernels acting from $L^2(p\,d\mu)$ into $L^2(p_*\,d\mu)$. Put $K=Q^*Q$. To apply the transition from $x$, draw the precursor conditionally on $X=x$, then draw fresh independent noises. Thus $K$ is Markov, positive semidefinite and self-adjoint. Let $\mathcal L$ be the nonnegative weighted Laplacian with form $\int|\nabla f|^2p\,d\mu$, summed over all free links. Link distance is graph distance for adjacency by a common plaquette.
+
+\begin{theorem}\label{step}
+The operator $K$ enlarges supports by at most one step. Given the initial configuration, the outputs in two sets at distance at least two are independent. For square-integrable observables $f,g$ supported at distance at least $l\ge1$,
+\begin{equation}\label{prop}
+ \langle f,K^j g\rangle_p=\langle f,g\rangle_p\qquad(0\le j\le l).
+\end{equation}
+On the form domain of $\mathcal L$,
+\begin{equation}\label{form}
+ \frac{\mathcal L}{\Lambda+\mathcal L}\ \le\ I-K\ \le\ L_+\mathcal L,\qquad
+ \Lambda=24\beta+\frac{1}{2t(N-5/2)},\qquad
+ L_+=t\left(\frac{2N}{1-39\epsilon}+3\right).
+\end{equation}
+\end{theorem}
+
+For minimal $N$ both $2Nt\Lambda$ and $L_+/(2Nt)$ tend to one as $\beta\to\infty$ and $\epsilon\to0$ in any joint order. The comparison is by forms and requires no commutation of $K$ with $\mathcal L$.
+
+\subsection{The reverse law}
+For $A\subset E$ put $R_A=\prod_{e\in A}R_e^N$ and $D_A=\prod_{e\in A}A_e^N$. By symmetry of the kernels and cancellation of inverse factors on the complement,
+\begin{equation}\label{bayes}
+ \Pr((Z_*)_A\in dz\mid X=x)
+    = R_A(x_A,dz)\frac{(D_Ap)(z,x_{A^c})}{p(x)} .
+\end{equation}
+Indeed integration in the omitted precursor variables applies $R_{A^c}$ to $p_*$, leaving $D_Ap$. Theorem~\ref{main} gives positivity, and $R_A D_Ap=p$ gives normalization. Action factors missing $A$ cancel from the quotient. When no face meets both of two disjoint sets their incident factors separate, even with shared fixed neighbors. This proves locality and conditional independence after resmoothing. For observables on disjoint supports, forward independence gives $\langle Qf,Qg\rangle_{p_*}=\langle f,g\rangle_p$. Apply this with $g$ replaced by $K^{j-1}g$, whose support remains disjoint for $j\le l$. Telescoping gives \eqref{prop}, first for bounded functions and then by truncation.
+
+\subsection{Heat estimates}
+Let $H_s$ be the sphere heat density from the identity for generator $\Delta$ and $g$ the round metric. Hamilton's matrix Harnack inequality \cite{ham} gives
+\begin{equation}\label{heat}
+ \operatorname{Hess}\log H_s\ge-g/(2s),\qquad
+ \partial_s\log H_s\ge-3/(2s).
+\end{equation}
+The round sphere has nonnegative sectional curvature and parallel Ricci tensor. Apply the smooth positive solution version starting at time $\delta>0$ and send $\delta$ down to zero. The second bound follows by tracing the first and adding the squared log gradient.
+
+Let $\gamma$ be the gamma law in Theorem~\ref{main} and $r=\int H_s\,d\gamma(s)$. In a logarithmic mixture the Hessian is the posterior mean Hessian plus a covariance. At fixed group element the posterior time density is proportional to $s^{N-1}e^{-s/t}H_s$. Its integrated derivative gives
+\[
+ 0=\E[(N-1)/s-1/t+\partial_s\log H_s]
+   \ge (N-5/2)\E[1/s]-1/t .
+\]
+Consequently
+\begin{equation}\label{hess}
+ \operatorname{Hess}\log r\ge-\frac{g}{2t(N-5/2)} .
+\end{equation}
+To justify these operations one can truncate the time integral first. The spherical series has eigenvalues $-(j^2-1)$ and central projector kernels $j\chi_j$, bounded by $j^2$. Two invariant derivatives cost at most $Cj^4$ in total by the representation weights. Summation bounds the kernel by $C(1+s^{-3/2})$ and its second spatial derivatives and time derivative by $C(1+s^{-5/2})$. These bounds permit the limits at $N\ge4$, including the boundary terms. For the lower Hessian estimate one may drop the nonnegative covariance before passing to the limit.
+
+\subsection{Lower comparison}
+Differentiate the log density in \eqref{bayes} for $A=E$ with respect to the observed $x$. Its score is centered. Twice differentiating normalization along a product geodesic gives the conditional covariance matrix
+\[
+ \operatorname{Hess}\log p(x)-
+  \E\left[\bigoplus_e\operatorname{Hess}_{x_e}
+         \log r(x_e^{-1}(Z_*)_e)\ \middle|\ X=x\right].
+\]
+For velocities $v_e$ the upper contribution from a plaquette is at most $\beta(\sum_{e\in q}|v_e|)^2$ by the product rule. Four links per face and six faces per link give $24\beta\sum_e|v_e|^2$. With \eqref{hess} the covariance is at most $\Lambda I$. Differentiating the posterior mean of a bounded real $u$ and applying Cauchy--Schwarz in each unit direction bounds its squared gradient by $\Lambda$ times the conditional variance. Taking the supremum over directions and integrating gives
+\[
+ \|\nabla Q^*u\|_p^2\le\Lambda\big(\|u\|_{p_*}^2-\|Q^*u\|_p^2\big).
+\]
+Completion extends this to all $u\in L^2(p_*\,d\mu)$. Hence
+\begin{align*}
+ \langle f,Kf\rangle_p
+ &=\sup_u\{2\langle f,Q^*u\rangle_p-\|u\|_{p_*}^2\}\\
+ &\le\sup_v\{2\langle f,v\rangle_p-\|v\|_p^2-\Lambda^{-1}\|\nabla v\|_p^2\}
+ =\langle f,\Lambda(\Lambda+\mathcal L)^{-1}f\rangle_p ,
+\end{align*}
+where $v$ runs over the form domain. This proves the lower comparison.
+
+\subsection{Upper comparison}
+Let $P_s=e^{s\Delta}$ on one link. For smooth real $f$,
+\begin{equation}\label{var}
+ \operatorname{Var}_{R^N(z,\cdot)} f
+ \le \int(2s+3t)P_s(|\nabla f|^2)(z)\,d\gamma(s).
+\end{equation}
+Indeed the variance at fixed $s$ is at most $2sP_s|\nabla f|^2$ by differentiating $P_{s-v}(P_v f)^2$ and using Jensen's inequality for the gradient under averaging by isometries. For the variance of $P_s f$ in $s$, realize $s=t|G|^2/2$ with $2N$ independent standard normal coordinates. Gaussian Poincaré gives an upper bound $2t\int s|\partial_s P_s f|^2d\gamma(s)$. Integration by parts and Cauchy--Schwarz give
+\[
+ |\partial_s P_s f|^2
+ \le\left(\int|\nabla\log H_s|^2 H_s\,d\mu_1\right) P_s|\nabla f|^2
+ \le \frac{3}{2s} P_s|\nabla f|^2 ,
+\]
+where $\mu_1$ is Haar probability on one link. The second inequality integrates $-\Delta\log H_s$ against $H_s$ using \eqref{heat}. This proves \eqref{var}.
+
+The form of $I-K$ is the mean conditional variance given $Z_*$. Tensorize the variance bound for independent coordinates and apply \eqref{var}. After integration the term $3t$ uses density $p$. Weighting one gamma density by $s$ gives $Nt$ times the density of shape $N+1$. Thus the $2s$ term uses $2Nt$ times density $R_e p$ for the differentiated link. Since $|\nabla_e H|\le6\beta$ and $|\Delta_e H|\le18\beta$,
+\[
+ A_e p\ge [1-t(36\beta^2+18\beta)]p\ge(1-39\epsilon)p .
+\]
+Apply the positive $R_e$ to bound $R_ep\le p/(1-39\epsilon)$. This proves the upper comparison by summing, then by closure. Real and imaginary parts give the complex version of both bounds.
